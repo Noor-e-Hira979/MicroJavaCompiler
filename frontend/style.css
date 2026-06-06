@@ -1,0 +1,326 @@
+body {
+    margin: 0;
+    font-family: Consolas, monospace;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* MENU BAR */
+.menu-bar {
+    background: #020617;
+    padding: 8px 15px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.menu {
+    cursor: pointer;
+    color: #94a3b8;
+    transition: 0.2s;
+}
+
+.menu:hover {
+    color: #38bdf8;
+}
+
+/* TOOLBAR */
+.toolbar {
+    background: #020617;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.toolbar button {
+    background: linear-gradient(45deg, #06b6d4, #3b82f6);
+    border: none;
+    padding: 6px 12px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.toolbar button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 8px #06b6d4;
+}
+
+.toolbar select {
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 6px;
+}
+
+/* MAIN AREA */
+.main {
+    display: flex;
+    flex: 1;
+}
+
+/* EDITOR */
+.editor {
+    width: 50%;
+    padding: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    color: #38bdf8;
+    border: 1px solid #1e293b;
+    padding: 10px;
+    border-radius: 5px;
+    resize: none;
+}
+
+/* VISUAL PANEL */
+.visual {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #1e293b;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    background: #020617;
+}
+
+.tabBtn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: none;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tabBtn.active {
+    background: #1e293b;
+    color: #38bdf8;
+}
+
+.tabBtn:hover {
+    background: #1e293b;
+}
+
+/* TAB CONTENT */
+.tabContent {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: none;
+}
+
+/* CONSOLE */
+.console {
+    height: 120px;
+    background: #020617;
+    border-top: 1px solid #1e293b;
+    padding: 10px;
+    font-size: 13px;
+    overflow-y: auto;
+}
+
+/* STATUS BAR */
+.statusbar {
+    background: #020617;
+    padding: 5px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    border-top: 1px solid #1e293b;
+}
+
+/* ========================= */
+/* PARSE TREE STYLING */
+/* ========================= */
+
+#parseTree {
+    padding: 15px;
+    overflow: auto;
+    color: #ffffff;
+}
+
+.tree-root,
+.tree-root ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 25px;
+}
+
+.tree-root li {
+    position: relative;
+    margin: 6px 0;
+    padding-left: 20px;
+    color: #e2e8f0;
+}
+
+/* Connector Line */
+.tree-root li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 12px;
+    border-top: 1px solid #38bdf8;
+}
+
+/* Node Icon */
+.tree-root li::after {
+    content: "●";
+    position: absolute;
+    left: -4px;
+    top: 2px;
+    color: #38bdf8;
+    font-size: 10px;
+}
+
+.tree-root ul {
+    border-left: 1px solid #38bdf8;
+    margin-left: 8px;
+}
+
+/* Tree Hover Effect */
+.tree-root li:hover {
+    color: #38bdf8;
+}
+
+/* =========================
+   GRAPHICAL PARSE TREE
+========================= */
+
+.tree-root,
+.tree-root ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 25px;
+}
+
+.tree-root li {
+    position: relative;
+    margin: 6px 0;
+    padding-left: 20px;
+    color: #ffffff;
+}
+
+.tree-root li::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 12px;
+    border-top: 1px solid #38bdf8;
+}
+
+.tree-root li::after {
+    content: "●";
+    position: absolute;
+    left: -4px;
+    top: 2px;
+    color: #38bdf8;
+    font-size: 10px;
+}
+
+.tree-root ul {
+    border-left: 1px solid #38bdf8;
+    margin-left: 8px;
+}
+
+.tree-root li:hover {
+    color: #38bdf8;
+}
+
+#parseTree {
+    padding: 15px;
+    overflow: auto;
+}
+
+/* ==========================================
+   LL(1) / PREDICTIVE PARSER TRACE TABLE
+========================================== */
+
+#ll1trace {
+    padding: 15px;
+    overflow: auto;
+}
+
+.trace-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+.trace-table th {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 10px;
+    border: 1px solid #334155;
+    text-align: left;
+    position: sticky;
+    top: 0;
+}
+
+.trace-table td {
+    padding: 8px;
+    border: 1px solid #334155;
+    vertical-align: top;
+}
+
+.trace-table tr:nth-child(even) {
+    background: rgba(30,41,59,0.35);
+}
+
+.trace-table tr:hover {
+    background: rgba(56,189,248,0.08);
+}
+
+.stack-cell {
+    color: #f8fafc;
+    font-weight: 500;
+}
+
+.input-cell {
+    color: #22c55e;
+}
+
+.action-cell {
+    color: #fbbf24;
+}
+
+/* Success row */
+.trace-success {
+    background: rgba(34,197,94,0.15);
+}
+
+/* Error row */
+.trace-error {
+    background: rgba(239,68,68,0.15);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    .trace-table {
+        font-size: 11px;
+    }
+
+    .trace-table th,
+    .trace-table td {
+        padding: 6px;
+    }
+}
